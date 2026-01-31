@@ -9,6 +9,21 @@ interface User {
   gender?: string;
   phones: Phone[];
   addresses: Address[];
+  // privacy & app connections
+  privacySettings?: {
+    webAndAppActivity?: boolean;
+    locationHistory?: boolean;
+    youtubeHistory?: boolean;
+    adPersonalization?: boolean;
+  };
+  connectedApps?: ConnectedApp[];
+}
+
+interface ConnectedApp {
+  id: string;
+  name: string;
+  permissions: string;
+  icon?: string;
 }
 
 interface Phone {
@@ -84,6 +99,16 @@ export const mockUser: User = {
       zip: '12345',
       primary: true,
     },
+  ],
+  privacySettings: {
+    webAndAppActivity: true,
+    locationHistory: false,
+    youtubeHistory: false,
+    adPersonalization: true,
+  },
+  connectedApps: [
+    { id: 'a1', name: 'Spreadsheet Pro', permissions: 'View and edit spreadsheets', icon: '' },
+    { id: 'a2', name: 'PhotoShare', permissions: 'Access photos and media', icon: '' },
   ],
 };
 
