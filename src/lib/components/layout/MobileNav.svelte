@@ -12,6 +12,14 @@ const items = [
   { title: 'Payments', href: '/payments' },
 ];
 
+// track current path for active state
+$: path = $page.url.pathname;
+
+function isActive(href: string) {
+  if (href === '/') return path === '/';
+  return path === href || path.startsWith(href + '/');
+}
+
 function close() {
   open = false;
 }
@@ -52,7 +60,12 @@ onMount(() => {
         <ul class="space-y-2">
           {#each items as item}
             <li>
-              <a href={item.href} on:click={(e) => { e.preventDefault(); close(); goto(item.href); }} class="block px-3 py-2 rounded-md hover:bg-slate-50">{item.title}</a>
+              <a href={item.href}
+                 on:click={(e) => { e.preventDefault(); close(); goto(item.href); }}
+                 aria-current={isActive(item.href) ? 'page' : undefined}
+                 class={`block px-3 py-2 rounded-md hover:bg-slate-50 ${isActive(item.href) ? 'bg-sidebar-primary text-sidebar-primary-foreground' : 'text-foreground'}`}>
+                {item.title}
+              </a>
             </li>
           {/each}
         </ul>

@@ -1,5 +1,6 @@
 <script lang="ts">
 import { page } from '$app/stores';
+import { goto } from '$app/navigation';
 
 const items = [
   { title: 'Home', href: '/' },
@@ -9,7 +10,8 @@ const items = [
   { title: 'Payments', href: '/payments' },
 ];
 
-$: path = $page.url.pathname;
+let path = $page.url.pathname;
+$: path = $page.url.pathname; // keep in sync on navigation
 
 function isActive(href: string) {
   if (href === '/') return path === '/';
@@ -22,8 +24,12 @@ function isActive(href: string) {
     <ul class="space-y-1">
       {#each items as item}
         <li>
-          <a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}
-             class={`block rounded-md px-3 py-2 hover:bg-sidebar-accent ${isActive(item.href) ? 'bg-sidebar-primary text-sidebar-primary-foreground' : 'text-sidebar-foreground'}`}>
+          <a href={item.href}
+             on:click={(e) => { e.preventDefault(); goto(item.href); }}
+             aria-current={isActive(item.href) ? 'page' : undefined}
+             class="block rounded-md px-3 py-2 hover:bg-sidebar-accent text-sidebar-foreground"
+             class:bg-sidebar-primary={isActive(item.href)}
+             class:text-sidebar-primary-foreground={isActive(item.href)}>
             {item.title}
           </a>
         </li>
